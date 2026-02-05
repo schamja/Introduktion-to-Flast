@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Gästebuch</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Willkommen beim Greeter</h2>
+        <form action="/greet">
+            <input type="text" name="username" placeholder="Dein Name"><br>
+            <input type="text" name="favfood" placeholder="Lieblingsessen"><br>
+            <input type="submit" value="Abschicken">
+        </form>
+
+        <hr>
+
+        <h3>Bisherige Besucher:</h3>
+        <ul style="text-align: left; list-style: none; padding: 0;">
+            {% for person in besucher %}
+                <li><strong>{{ person.name }}</strong> mag gerne {{ person.essen }}.</li>
+            {% else %}
+                <li>Noch keine Besucher da.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
